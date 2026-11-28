@@ -1,6 +1,7 @@
 package com.example.miniapp.runtime
 
 import android.webkit.*
+import com.example.miniapp.StatusBarWebViewClient
 import com.example.miniapp.bridge.WebOrigin
 import com.example.miniapp.installer.ManifestValidator
 import com.example.miniapp.launcher.LauncherInterfaceStore
@@ -8,7 +9,7 @@ import com.example.miniapp.repository.SharedMiniAppStore
 import java.io.*
 
 /** Serves a mini-app, its common runtime, and the externally editable standard app bar. */
-internal class MiniAppWebViewClient(private val appHost: String, private val root: File, private val streams: WebStreams, private val appContent: MiniAppContent) : WebViewClient() {
+internal class MiniAppWebViewClient(private val appHost: String, private val root: File, private val streams: WebStreams, private val appContent: MiniAppContent) : StatusBarWebViewClient(appHost) {
     private val legacyContentPolicy = Regex("""(?i)<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>""")
     private val moduleEntry = Regex("/([a-z][a-z0-9-]{0,47})/index\\.js")
 

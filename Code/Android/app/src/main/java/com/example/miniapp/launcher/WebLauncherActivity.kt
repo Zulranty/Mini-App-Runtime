@@ -11,7 +11,6 @@ import com.example.miniapp.bridge.WebOrigin
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import android.widget.FrameLayout
 import android.widget.ProgressBar
@@ -19,6 +18,8 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.miniapp.BuildConfig
+import com.example.miniapp.StatusBarWebViewClient
+import com.example.miniapp.fitSystemBars
 import com.example.miniapp.installer.BundledMiniApps
 import com.example.miniapp.installer.HtmlManifestReader
 import com.example.miniapp.installer.InstallException
@@ -87,7 +88,29 @@ class WebLauncherActivity : AppCompatActivity() {
             finally { staged?.delete() }
         }
     }
-    override fun onCreate(state: Bundle?) { super.onCreate(state); onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) { override fun handleOnBackPressed() = requestLauncherBack() }); ensureAccess(); web = WebView(this); WebOrigin.applySystemInsets(web); setContentView(web); web.settings.apply { javaScriptEnabled=true; domStorageEnabled=false; mixedContentMode=android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW; allowFileAccess=false; allowContentAccess=false; allowFileAccessFromFileURLs=false; allowUniversalAccessFromFileURLs=false }; if (WebOrigin.supported()) { WebOrigin.listen(web, "LauncherRuntime", WebOrigin.LAUNCHER_HOST, Bridge()::call); WebOrigin.listen(web, "InterfaceRuntime", WebOrigin.LAUNCHER_HOST, InterfaceBridge()::call) }; web.webViewClient=InterfaceClient() }
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = requestLauncherBack()
+        })
+        ensureAccess()
+        web = WebView(this)
+        setContentView(web.fitSystemBars(window, WebOrigin.LAUNCHER_HOST))
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = false
+            mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            allowFileAccess = false
+            allowContentAccess = false
+            allowFileAccessFromFileURLs = false
+            allowUniversalAccessFromFileURLs = false
+        }
+        if (WebOrigin.supported()) {
+            WebOrigin.listen(web, "LauncherRuntime", WebOrigin.LAUNCHER_HOST, Bridge()::call)
+            WebOrigin.listen(web, "InterfaceRuntime", WebOrigin.LAUNCHER_HOST, InterfaceBridge()::call)
+        }
+        web.webViewClient = InterfaceClient()
+    }
     override fun onResume() {
         super.onResume()
         if (telegramDialog != null || applyingBundledUpdates || operation || !canAccessFiles()) return
@@ -313,7 +336,7 @@ class WebLauncherActivity : AppCompatActivity() {
         } }
     }
     private inner class InterfaceBridge { fun call(raw:String) { runOnUiThread { try { val request=JSONObject(raw); val id=request.optString("id"); val params=request.optJSONObject("params") ?: JSONObject(); when(request.getString("method")) { "interfaces.list" -> reply(id,true,interfaces.list(),null,null); "interfaces.select" -> { interfaces.select(params.getString("id")); reply(id,true,JSONObject.NULL,null,null) }; "interfaces.import" -> { pendingInterfaceId=id; interfacePicker.launch(arrayOf("text/html","application/zip","application/octet-stream")) }; "interfaces.settings.get" -> reply(id,true,interfaces.getSettings(),null,null); "interfaces.settings.set" -> { val settings=params.opt("settings"); if (settings !is JSONObject) throw IllegalArgumentException("settings must be a JSON object"); interfaces.setSettings(settings); reply(id,true,JSONObject.NULL,null,null) }; else -> reply(id,false,null,"method_not_found","Unknown method") } } catch(e:Exception) { reply("",false,null,"source_file_invalid",e.message?:"Interface error") } } } }
-    private inner class InterfaceClient : WebViewClient() {
+    private inner class InterfaceClient : StatusBarWebViewClient(WebOrigin.LAUNCHER_HOST) {
         private val endOfHead = Regex("</head>", RegexOption.IGNORE_CASE)
         private val doctype = Regex("<!doctype[^>]*>", RegexOption.IGNORE_CASE)
 

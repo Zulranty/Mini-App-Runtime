@@ -20,6 +20,13 @@ Mini-app pages use `mini.*`; trusted launcher interfaces use `launcher.*`. The J
 
 Android is a Kotlin application built with Android Gradle Plugin. It uses Android WebView, stores shared content under `/storage/emulated/0/MiniApps`, and exposes Android-specific services such as notifications, directory access, and haptics.
 
+The Android host fits both the launcher and mini-app WebViews inside the system bars and display cutouts. On Android 15 and later, the native container adjusts the HTML viewport to the current window insets, including when the device rotates.
+
+The Android status bar uses the page's computed `html` and `body` background
+colors and adjusts the icon contrast. A matching `<meta name="theme-color">`
+can supply a specific status bar color for image or gradient backgrounds.
+The host updates the color when the page switches themes.
+
 Windows is a .NET 10 WinForms application using WebView2. It uses virtual host mappings for local HTML content and keeps its complete runtime state next to `MiniApps.exe`. The published application is framework-dependent, single-file, and uses the system WebView2 Runtime.
 
 ## Content and installation

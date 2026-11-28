@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Price Comparison</title>
+  <link rel="stylesheet" href="styles.css?v=1.0.2">
+  <script src="app.js?v=1.0.2" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <button class="clear" type="button" disabled>Clear</button>
+      <h1>Price Comparison</h1>
+      <button class="add" type="button" aria-label="Add product" disabled></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="cards"></div>
+    <p class="storage-status" role="status"></p>
+  </main>
+
+  <template id="product">
+    <div class="card">
+      <div class="fields">
+        <label>
+          <span class="price-label">Price</span>
+          <input class="price" type="text" inputmode="decimal" autocomplete="off" maxlength="32" placeholder="0">
+        </label>
+        <label>
+          <span class="quantity-label">Quantity</span>
+          <input class="quantity" type="text" inputmode="decimal" autocomplete="off" maxlength="32" placeholder="0">
+        </label>
+      </div>
+      <div class="result">
+        <div class="result-labels">
+          <span class="result-label">Price per unit</span>
+          <span class="best-label" hidden>Best price</span>
+        </div>
+        <output>—</output>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

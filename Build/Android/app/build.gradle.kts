@@ -29,7 +29,7 @@ val prepareTelegramPackage by tasks.registering(Sync::class) {
 }
 // Peer transfer needs a debug runtime.
 val bundledApps = listOf("date-difference-calculator-v4", "esp-light", "mini-paint", "shopping-list",
-    "telegram-client", "telegram-cloud", "worktime-tracker")
+    "telegram-client", "telegram-cloud", "unit-price", "worktime-tracker")
 val bundledAppArchives = bundledApps.map { app ->
     tasks.register<Zip>("packageBundledApp-${app}") {
         val source = rootProject.file("../../DefaultContent/MiniApps/$app")

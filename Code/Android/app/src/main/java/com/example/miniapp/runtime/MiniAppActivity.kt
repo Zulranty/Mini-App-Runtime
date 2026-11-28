@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import com.example.miniapp.bridge.WebOrigin
+import com.example.miniapp.fitSystemBars
 import android.webkit.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContract
@@ -82,8 +83,7 @@ class MiniAppActivity:AppCompatActivity(){ private lateinit var web:WebView;priv
 
      val host = WebOrigin.appHost(id)
      web = WebView(this)
-     WebOrigin.applySystemInsets(web)
-     setContentView(web)
+     setContentView(web.fitSystemBars(window, host))
      web.settings.apply {
          javaScriptEnabled = true
          domStorageEnabled = true

@@ -24,6 +24,15 @@ Install the new APK over the existing MiniApps installation to retain private an
 
 The app-card menu can delete or share an app and share its public `storage.json`. App sharing creates a single HTML file only for a self-contained HTML app with an embedded manifest; otherwise it creates a ZIP containing the app code. User data, including `storage.json`, is excluded. Data sharing exports only public `storage.json`. Deletion also clears private storage and stored permission decisions. Android uses the system Sharesheet with a `content://` FileProvider; Windows copies a file to the clipboard for pasting into Explorer or another application. Windows `mini.share.text()` and `mini.share.file()` also copy their text or file payload to the clipboard. Private storage is never exported.
 
+## Compare prices
+
+**Price Comparison** is bundled on Android and Windows. Enter each product's
+total price on the left and its quantity on the right, using the same unit
+for every product. The app calculates the price per unit and highlights the
+lowest price, including ties. Use **+** to add rows or **Clear** to reset the
+comparison to two blank rows. Rows and unfinished entries are saved between
+sessions in the app's local WebView storage.
+
 ## Install Telegram
 
 Open **Settings → Telegram** in the launcher and choose **Install Telegram**

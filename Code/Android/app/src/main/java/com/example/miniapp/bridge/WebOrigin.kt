@@ -1,9 +1,6 @@
 package com.example.miniapp.bridge
 
 import android.net.Uri
-import android.os.Build
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import android.webkit.WebView
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
@@ -23,15 +20,6 @@ internal object WebOrigin {
 
     fun matches(uri: Uri, host: String) = uri.scheme == "https" && uri.encodedAuthority == host
     fun supported() = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)
-
-    fun applySystemInsets(webView: WebView) {
-        if (Build.VERSION.SDK_INT < 35) return
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
-            windowInsets
-        }
-    }
 
     fun listen(webView: WebView, name: String, host: String, dispatch: (String) -> Unit) {
         WebViewCompat.addWebMessageListener(webView, name, setOf("https://$host")) { _, message, source, main, _ ->

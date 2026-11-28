@@ -1,0 +1,14 @@
+{
+  "id": "com.miniapps.unit-price",
+  "name": "Price Comparison",
+  "version": "1.0.2",
+  "sdkVersion": 2,
+  "entry": "index-1.0.2.html",
+  "description": "Compare products by price per unit",
+  "translations": {
+    "ru": {
+      "name": "Сравнение цен",
+      "description": "Сравнение товаров по цене за единицу"
+    }
+  }
+}
